@@ -1,20 +1,33 @@
-# Portfólio | Luiz Felipe Ribeiro da Silva
+# Portfolio | Luiz Felipe Ribeiro
 
-Olá! Bem-vindo ao repositório do meu portfólio pessoal. Me chamo **Luiz Felipe**, sou **Engenheiro de QA** focado em garantir a excelência e a estabilidade de softwares por meio de testes e automação.
+**QA Engineer — Web, Mobile and API Testing**
 
-**[Acesse o meu Portfólio! :)](https://felpscripter.github.io)**
+Sergipe, Brazil · Remote (GMT-3) · English and Portuguese
 
-## 🛠️ O que você vai encontrar por lá?
+**[Visit my portfolio](https://felpscripter.github.io)** — in English by default, with a Portuguese option in the header, next to Contact.
 
-Meu portfólio detalha minha atual experiência e principais habilidades:
+QA engineer with over two years of experience. I work with the development team from the early discussion of each feature through to production releases.
 
-- **Automação de Testes** (Playwright, Python)
-- **Testes de API** (Postman)
-- **Banco de Dados** (SQL / MySQL)
-- **Cultura DevOps** (Docker, CI/CD com GitHub Actions)
+My approach is risk-based: I prioritize the scenarios with the greatest impact on users and investigate failures until I understand their cause, so the team can release with confidence.
 
-## 💻 Sobre este projeto
+## Skills
 
-Este repositório armazena o código-fonte do meu site, desenvolvido com **React** e **Vite**. A publicação é feita de forma totalmente automatizada (CI/CD) utilizando o GitHub Actions e o GitHub Pages.
+- **Test planning and execution** — functional, regression, exploratory, integration, smoke and acceptance testing
+- **API testing** — Postman, collections, environments, authentication, response validation and negative scenarios
+- **Web and mobile testing** — functional flows, Chrome DevTools, network traffic and application logs
+- **Database testing** — SQL and MySQL, MongoDB, business-rule and data-consistency validation
+- **CI/CD and version control** — Git, GitHub and Docker
+- **Process** — Jira, Scrum/Kanban, story points, requirements analysis and acceptance criteria
+- **Test automation** — JavaScript, TypeScript and Playwright
 
-Sinta-se à vontade para explorar o código. Se quiser bater um papo sobre Qualidade de Software, Automação ou Tecnologia, fique à vontade para entrar em contato através das minhas redes sociais disponíveis no portfólio!
+## About this project
+
+This repository holds the source code of my portfolio website, built with **React** and **Vite** and published to GitHub Pages. The site is in English by default and can be switched to Portuguese in the header.
+
+## Contact
+
+- GitHub: [github.com/Felpscripter](https://github.com/Felpscripter)
+- LinkedIn: [linkedin.com/in/devfeliperibeiro](https://www.linkedin.com/in/devfeliperibeiro)
+- Email: [felpscripter@gmail.com](mailto:felpscripter@gmail.com)
+
+© Luiz Felipe Ribeiro · @Felpscripter

@@ -22,7 +22,7 @@ export default function BackgroundMoon() {
 
   return (
     <div className="bg-moon" style={{ opacity }} aria-hidden="true">
-      <img src="/moon.png" alt="Lua" />
+      <img src="/moon.png" alt="" />
     </div>
   );
 }

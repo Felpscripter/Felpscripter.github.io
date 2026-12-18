@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import usePageMeta from '../hooks/usePageMeta.js';
 import { TABS, TOOLS } from '../data/stackData.jsx';
+import { useLanguage } from '../i18n.jsx';
 
 const spotlight = (e) => {
   const card = e.currentTarget;
@@ -9,13 +10,42 @@ const spotlight = (e) => {
   card.style.setProperty('--my', e.clientY - r.top + 'px');
 };
 
+const COPY = {
+  en: {
+    metaTitle: 'Stack | Luiz Felipe Ribeiro – QA Engineer',
+    metaDescription:
+      'QA stack of Luiz Felipe Ribeiro: test planning and execution, JavaScript, TypeScript, Playwright, Postman, SQL/MySQL, MongoDB, Chrome DevTools, Git, GitHub, Docker and Jira.',
+    ogTitle: 'Stack | Luiz Felipe Ribeiro',
+    titleA: 'Skills and tools.',
+    titleB: 'Each one covers a layer of quality.',
+    filterLabel: 'Filter by category',
+    openSource: 'Open source',
+    viewGithub: 'View on GitHub',
+    githubText: 'Projects and repositories.',
+  },
+  pt: {
+    metaTitle: 'Stack | Luiz Felipe Ribeiro – Engenheiro de QA',
+    metaDescription:
+      'Stack de QA de Luiz Felipe Ribeiro: planejamento e execução de testes, JavaScript, TypeScript, Playwright, Postman, SQL/MySQL, MongoDB, Chrome DevTools, Git, GitHub, Docker e Jira.',
+    ogTitle: 'Stack | Luiz Felipe Ribeiro',
+    titleA: 'Habilidades e ferramentas.',
+    titleB: 'Cada uma cobre uma camada de qualidade.',
+    filterLabel: 'Filtrar por categoria',
+    openSource: 'Código aberto',
+    viewGithub: 'Ver no GitHub',
+    githubText: 'Projetos e repositórios.',
+  },
+};
+
 export default function Stack() {
+  const { language } = useLanguage();
+  const copy = COPY[language];
+
   usePageMeta({
     page: 'stack',
-    title: 'Stack | Luiz Felipe Ribeiro da Silva – Engenheiro de QA',
-    description:
-      'Stack de QA de Luiz Felipe: Playwright, Python, Postman, SQL/MySQL, Chrome DevTools, Git, GitHub Actions, Docker, Jira e Linux CLI.',
-    ogTitle: 'Stack | Luiz Felipe Ribeiro da Silva',
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    ogTitle: copy.ogTitle,
   });
 
   const [filter, setFilter] = useState('all');
@@ -27,11 +57,11 @@ export default function Stack() {
       <div className="container">
         <div className="section-head reveal">
           <span className="eyebrow mono">Stack</span>
-          <h1>Ferramentas que uso todos os dias.<br /><span className="fade">Cada uma cobre uma camada de qualidade.</span></h1>
+          <h1>{copy.titleA}<br /><span className="fade">{copy.titleB}</span></h1>
         </div>
 
-        <div className="tabs reveal" role="tablist" aria-label="Filtrar por categoria">
-          {TABS.map((tab) => (
+        <div className="tabs reveal" role="tablist" aria-label={copy.filterLabel}>
+          {TABS[language].map((tab) => (
             <button
               key={tab.filter}
               className={'tab' + (filter === tab.filter ? ' is-active' : '')}
@@ -47,7 +77,7 @@ export default function Stack() {
         </div>
 
         <div className="stack-grid reveal" id="stack-grid">
-          {TOOLS.map((tool) => (
+          {TOOLS[language].map((tool) => (
             <article className={cardClass(tool.cat)} data-cat={tool.cat} key={tool.title} onPointerMove={spotlight}>
               <div className="card-top">
                 <span className="cell-ico">{tool.icon}</span>
@@ -67,9 +97,9 @@ export default function Stack() {
             id="stack-github"
             onPointerMove={spotlight}
           >
-            <span className="mono tag">Código aberto</span>
-            <h3>Ver no GitHub <span className="arrow">→</span></h3>
-            <p>Repositórios e projetos de automação.</p>
+            <span className="mono tag">{copy.openSource}</span>
+            <h3>{copy.viewGithub} <span className="arrow">→</span></h3>
+            <p>{copy.githubText}</p>
           </a>
         </div>
       </div>

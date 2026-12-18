@@ -3,6 +3,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import useReveal from '../hooks/useReveal.js';
 import useScrollManager from '../hooks/useScrollManager.js';
+import { useLanguage } from '../i18n.jsx';
 
 const pageFromPath = (pathname) => {
   const seg = pathname.replace(/^\/+|\/+$/g, '');
@@ -11,6 +12,7 @@ const pageFromPath = (pathname) => {
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const { language } = useLanguage();
   const page = pageFromPath(pathname);
 
   useScrollManager();
@@ -18,7 +20,9 @@ export default function Layout() {
 
   return (
     <>
-      <a className="skip" href="#conteudo">Pular para o conteúdo</a>
+      <a className="skip" href="#conteudo">
+        {language === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}
+      </a>
       <Header page={page} />
       <main id="conteudo">
         <Outlet />
